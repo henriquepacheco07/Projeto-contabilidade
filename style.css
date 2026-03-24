@@ -1,0 +1,242 @@
+/* --- Variáveis de Cores e Estilo --- */
+:root {
+    --primary-color: #4a90e2;        
+    --primary-dark: #357abd;         
+    --success-color: #2ecc71;       
+    --danger-color: #e74c3c;       
+    --bg-color: #f7f7f7;             
+    --card-bg: #ffffff;              
+    --text-color: #333333;          
+    --text-muted: #888888;          
+    --border-color: #dddddd;        
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+    --radius: 8px;                  
+}
+
+/* --- Reset Básico --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Container Principal --- */
+.container {
+    width: 100%;
+    max-width: 600px; /* Largura máxima do app */
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+h2, h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+h2 {
+    color: var(--primary-color);
+    font-size: 2rem;
+}
+
+/* --- Seção do Saldo --- */
+.balance-container {
+    text-align: center;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: var(--radius);
+    margin-bottom: 30px;
+}
+
+.balance-title {
+    font-size: 1rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#balance {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+/* --- Cards de Receita e Despesa --- */
+.inc-exp-container {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+}
+
+.inc-exp-container > div {
+    flex: 1;
+    text-align: center;
+}
+
+.inc-exp-container > div:first-child {
+    border-right: 1px solid var(--border-color);
+}
+
+.money {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+.money.plus { color: var(--success-color); }
+.money.minus { color: var(--danger-color); }
+
+h4 {
+    margin: 0;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* --- Formulário --- */
+.form-container {
+    margin-bottom: 30px;
+}
+
+.form-control {
+    margin-bottom: 15px;
+}
+
+.form-control label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.form-control input {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    display: block;
+    font-size: 16px;
+    padding: 12px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-control input:focus {
+    border-color: var(--primary-color);
+}
+
+.btn {
+    cursor: pointer;
+    background-color: var(--primary-color);
+    box-shadow: var(--shadow);
+    color: #fff;
+    border: 0;
+    display: block;
+    font-size: 16px;
+    margin: 30px 0 10px;
+    padding: 12px;
+    width: 100%;
+    border-radius: var(--radius);
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--primary-dark);
+}
+
+/* --- Lista de Histórico --- */
+h3 {
+    border-bottom: 1px solid #bbb;
+    padding-bottom: 10px;
+    margin: 30px 0 15px;
+}
+
+.list {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 40px;
+}
+
+.list li {
+    background-color: #fff;
+    border-right: 5px solid transparent; /* Espaço para a borda colorida */
+    box-shadow: var(--shadow);
+    color: var(--text-color);
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 15px;
+    margin: 10px 0;
+    transition: transform 0.2s;
+}
+
+.list li:hover {
+    transform: translateX(5px); /* Efeito visual ao passar o mouse */
+}
+
+.list li.plus { border-right-color: var(--success-color); }
+.list li.minus { border-right-color: var(--danger-color); }
+
+.delete-btn {
+    cursor: pointer;
+    background-color: var(--danger-color);
+    border: 0;
+    color: #fff;
+    font-size: 20px;
+    line-height: 20px;
+    padding: 2px 5px;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translate(-100%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 4px 0 0 4px;
+}
+
+.list li:hover .delete-btn {
+    opacity: 1;
+}
+
+/* --- Responsividade (Mobile) --- */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    #balance {
+        font-size: 2.2rem;
+    }
+
+    .inc-exp-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .inc-exp-container > div:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 15px;
+    }
+}
+
